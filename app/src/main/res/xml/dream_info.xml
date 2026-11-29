@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앞은 applicationId, 뒤는 코드 패키지(namespace)라 전체 이름을 쓴다. -->
+<dream xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="io.github.inhoinno86hub.ditak/com.marksnd.foldstandby.MainActivity" />

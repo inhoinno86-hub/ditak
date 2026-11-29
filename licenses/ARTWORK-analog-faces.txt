@@ -1,0 +1,6 @@
+시계판 그림 4종 (산수 · 매화 · 학 · 연꽃)
+파일: app/src/main/res/drawable-nodpi/face_sansu.webp, face_maehwa.webp, face_hak.webp, face_yeonkkot.webp
+
+원본: 오너가 ChatGPT(OpenAI)로 생성, OpenAI 이용약관에 따라 사용. 장식 레이어는 tools/make-analog-face-layers.py로 추출.
+
+디자인 K(한글 글자 시계)의 가로 화면 아날로그 시계판에 쓴다. 출처는 오너가 2026-11-28에 확인했다.

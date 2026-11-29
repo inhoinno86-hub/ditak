@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">디탁</string>
+    <string name="setup_label">디탁 설정</string>
+</resources>

@@ -1,0 +1,32 @@
+# 공개 저장소(inhoinno86-hub/ditak)로 내보낼 때 빼는 파일. scripts/export-public.sh가 읽는다.
+# 비공개 저장소에서는 지우지 않는다. 한 줄에 패턴 하나, 저장소 루트 기준.
+#   *  = 한 폴더 안의 아무 글자,  ** = 하위 폴더까지 전부,  # 뒤는 설명
+# README가 링크하는 그림·문서는 빼지 않는다(export-public.sh가 깨진 링크를 검사한다).
+
+# 작업 계획·결과·검증 기록
+PLAN-*.md
+docs/*.md
+docs/*.html
+WORKLOG-*.md
+AGENTS.md
+STATUS.md
+DECISIONS.md
+docs/user-replies-*.md
+
+# 디자인 작업 자료: 시안 HTML, QA 그림, Codex 산출물, 참고 그림(candy-rush reference 등)
+docs/designs/**
+docs/flip/**
+docs/screenshots/**
+docs/readme-check/**
+docs/rename-standby-text/**
+docs/readme/readme-preview-*.png
+
+# 위 비공개 설계 자료가 있어야 도는 도구
+scripts/export-play-dot-android.cjs
+scripts/verify-play-dot-native.py
+
+# 개인 사진·로컬 산출물(추적하지 않지만 혹시 들어와도 뺀다)
+docs/emu-*.png
+docs/fold8-*.png
+intent-docs/**
+artifacts/**
