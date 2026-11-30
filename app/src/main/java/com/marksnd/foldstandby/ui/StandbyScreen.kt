@@ -99,7 +99,15 @@ private const val REST_BRIGHTNESS = 0.3f
 private val SHIFT_RANGE = 16.dp
 private val SHIFT_RANGE_SMALL = 8.dp
 
-internal fun shiftRange(shortSide: Dp) = if (shortSide < 360.dp) SHIFT_RANGE_SMALL else SHIFT_RANGE
+/** 폴드8 울트라 안쪽(짧은 변 802dp)처럼 아주 큰 화면은 큰 숫자 획도 커지므로 조금 더 옮긴다. 폴드8 안쪽(657dp)까지는 그대로. */
+private val SHIFT_RANGE_LARGE = 20.dp
+private val LARGE_SHORT_SIDE = 760.dp
+
+internal fun shiftRange(shortSide: Dp) = when {
+    shortSide < 360.dp -> SHIFT_RANGE_SMALL
+    shortSide >= LARGE_SHORT_SIDE -> SHIFT_RANGE_LARGE
+    else -> SHIFT_RANGE
+}
 
 /** 알람 전 빛의 색. 해 뜨기 전 하늘 같은 호박색. */
 private val Amber = Color(0xFFFFA94D)

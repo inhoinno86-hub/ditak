@@ -92,9 +92,29 @@ class HangulClockFaceTest {
             layout.sentenceBaseline?.let { assertTrue(it - layout.sentenceSize - margin >= hinge) }
             assertNull(layout.analog)
         }
-        PresetViewport.entries.filter { it != view }.forEach {
-            assertEquals(it.name, hangulLayout(it, true), hangulLayout(it, true, tabletop = true))
+        assertEquals(hangulLayout(PresetViewport.CoverLandscape, true), hangulLayout(PresetViewport.CoverLandscape, true, tabletop = true))
+    }
+
+    /**
+     * 폴드 안쪽 화면 반접기(폴드8은 세로 창, 폴드8 울트라는 가로 창): 번인 방지 이동을 해도
+     * 글자판과 아날로그 시계는 접힘선 위, 문장은 아래. 반접기가 아니면 배치는 그대로.
+     */
+    @Test fun foldInnerTabletopKeepsTheGridAboveTheHinge() {
+        // 이동 범위: 폴드8 반접기(657dp 폭) 16dp = 16/(657/984) ≈ 24단위, 울트라(890dp 폭) 20dp = 20/(890/1092) ≈ 25단위.
+        val margin = 25f
+        for (view in listOf(PresetViewport.InnerPortrait, PresetViewport.InnerLandscape)) {
+            val hinge = view.height / 2
+            for (sentence in listOf(false, true)) {
+                val layout = hangulLayout(view, sentence, tabletop = true)
+                assertTrue("${view.name} grid ${layout.grid}", layout.grid.y >= margin && layout.grid.y + layout.grid.height + margin <= hinge)
+                assertTrue(layout.grid.x >= 0f && layout.grid.x + layout.grid.width <= view.width)
+                layout.analog?.let { assertTrue("${view.name} dial $it", it.cy - it.radius >= margin && it.cy + it.radius + margin <= hinge) }
+                layout.sentenceBaseline?.let { assertTrue(it - layout.sentenceSize - margin >= hinge) }
+            }
+            assertTrue(view.name, hangulLayout(view, true) != hangulLayout(view, true, tabletop = true))
         }
+        assertNull(hangulLayout(PresetViewport.InnerPortrait, true, tabletop = true).analog)
+        assertTrue(hangulLayout(PresetViewport.InnerLandscape, true, tabletop = true).analog != null)
     }
 
     @Test fun everyLandscapeHasTheAnalogDial() {

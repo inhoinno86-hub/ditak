@@ -39,6 +39,14 @@ internal fun hangulLayout(view: PresetViewport, sentence: Boolean, tabletop: Boo
     if (tabletop && view == PresetViewport.CoverPortrait) {
         return HangulLayout(square(60f, 176f, 420f), 720f.takeIf { sentence }, 33f)
     }
+    // 폴드 안쪽 화면 반접기: 접힘선(세로 y=546, 가로 y=492)을 넘지 않게 글자판(가로는 아날로그 시계도)을 윗면에, 문장은 아랫면에 둔다.
+    // 폴드8은 반접기 때 세로 창, 거의 정사각형인 폴드8 울트라는 가로 창이 된다.
+    if (tabletop && view == PresetViewport.InnerPortrait) {
+        return HangulLayout(square(272f, 76f, 440f), 700f.takeIf { sentence }, 33f)
+    }
+    if (tabletop && view == PresetViewport.InnerLandscape) {
+        return HangulLayout(square(580f, 56f, 396f), 640f.takeIf { sentence }, analog = AnalogDial(318f, 254f, 198f))
+    }
     // 가로: 아날로그 시계 + 글자판. 문장을 숨기면 글자판을 시계 영역 가운데로 옮긴다.
     return when (view) {
         PresetViewport.CoverPortrait ->
