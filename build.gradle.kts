@@ -12,6 +12,7 @@ buildscript {
             classpath("org.jdom:jdom2:2.0.6.1") { because("보안: Dependabot 알림 3") }
             classpath("org.apache.commons:commons-lang3:3.18.0") { because("보안: Dependabot 알림 2") }
             classpath("org.apache.httpcomponents:httpclient:4.5.14") { because("보안: Dependabot 알림 1") }
+            classpath("com.google.guava:guava:33.7.2-jre") { because("보안: 공개 저장소 ditak Dependabot 알림 1 (GHSA-xxph-c9ww-hj94, 33.7.1 이하)") }
         }
     }
 }

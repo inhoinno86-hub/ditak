@@ -14,7 +14,7 @@
 - 한 화면에 시계, 날짜, 날씨, 배터리, 재생 중인 음악을 보여줘요.
 - 좌우로 밀면 날씨와 음악을 크게 볼 수 있어요.
 - 광고나 계정 가입이 없어요. 한국어가 기본이고 English를 고를 수 있어요.
-- Android 12 이상에서 설치할 수 있어요. [GitHub Releases](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 APK를 받아요. 지금 버전은 **1.1.0**이에요. [설치하기](#설치하기)
+- Android 12 이상에서 설치할 수 있어요. [GitHub Releases](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 APK를 받아요. 지금 버전은 **1.1.1**이에요. [설치하기](#설치하기)
 
 이 앱은 Mark Kim의 [Standface](https://github.com/svmark/standface)(MIT)에서 앱의 기본 구조 코드를 가져와 응용한 별도의 앱이에요. 원작자가 배포하거나 지원하는 앱이 아니에요. 앱 이름과 패키지 ID, 아이콘은 원작과 달라요. [원작과 다른 점](#원작-standface와-다른-점) · [라이선스와 출처](#라이선스와-출처)
 
@@ -225,13 +225,13 @@ Android 12 이상이면 설치할 수 있고, 화면 크기와 방향을 보고 
 
 ### 1. APK 받기
 
-[최신 버전 받기](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 `Ditak-1.1.0.apk`처럼 버전이 붙은 APK를 받아요. 설치하면 앱 목록에 **디탁**으로 보여요(영어 폰에서는 **Ditak**).
+[최신 버전 받기](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 `Ditak-1.1.1.apk`처럼 버전이 붙은 APK를 받아요. 설치하면 앱 목록에 **디탁**으로 보여요(영어 폰에서는 **Ditak**).
 
 릴리스 노트에 APK의 SHA-256과 서명 인증서 SHA-256이 있어요. 받은 파일이 맞는지 확인하려면 컴퓨터에서 이렇게 비교해요.
 
 ```bash
-sha256sum Ditak-1.1.0.apk
-apksigner verify --print-certs Ditak-1.1.0.apk   # Android SDK build-tools
+sha256sum Ditak-1.1.1.apk
+apksigner verify --print-certs Ditak-1.1.1.apk   # Android SDK build-tools
 ```
 
 정식 APK의 서명 인증서 SHA-256은 `4D:12:B9:9F:31:15:97:A4:5F:8E:F7:A8:20:CC:AD:C5:6F:70:EA:B2:E0:B6:0F:2C:2C:25:E6:FC:EE:35:0F:9E`예요. 다르면 설치하지 마세요.

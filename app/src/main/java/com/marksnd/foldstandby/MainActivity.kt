@@ -148,7 +148,7 @@ private fun SetupScreen() {
                 }
                 Text(
                     "설정한 시간 동안 화면을 만지지 않으면 쉬는 화면으로 바뀌어요. 자동 꺼짐은 마지막 터치로부터 15분 뒤에 동작해요. " +
-                        "시계 화면의 ‘이번 충전 동안 끄기’를 누르면 충전기를 다시 연결할 때까지 자동으로 열리지 않아요.",
+                        "시계 화면의 ‘이번 충전 동안 끄기’를 누르면 충전기를 다시 연결할 때까지 자동으로 열리지 않아요. 앱 아이콘으로 직접 열면 다시 켜져요.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

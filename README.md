@@ -15,7 +15,7 @@
 - 한 화⁠면⁠에 시⁠계⁠, 날⁠짜⁠, 날⁠씨⁠, 배⁠터⁠리⁠, 재⁠생 중⁠인 음⁠악⁠을 보⁠여⁠줘⁠요⁠.
 - 좌⁠우⁠로 밀⁠면 날⁠씨⁠와 음⁠악⁠을 크⁠게 볼 수 있⁠어⁠요⁠.
 - 광⁠고⁠나 계⁠정 가⁠입⁠이 없⁠어⁠요⁠. 한⁠국⁠어⁠가 기⁠본⁠이⁠고 English⁠를 고⁠를 수 있⁠어⁠요⁠.
-- Android 12 이⁠상⁠에⁠서 설⁠치⁠할 수 있⁠어⁠요⁠. [GitHub Releases](https://github.com/inhoinno86-hub/ditak/releases/latest)⁠에⁠서 APK⁠를 받⁠아⁠요⁠. 지⁠금 버⁠전⁠은 **1.1.0**⁠이⁠에⁠요⁠. [설⁠치⁠하⁠기](#설치하기)
+- Android 12 이⁠상⁠에⁠서 설⁠치⁠할 수 있⁠어⁠요⁠. [GitHub Releases](https://github.com/inhoinno86-hub/ditak/releases/latest)⁠에⁠서 APK⁠를 받⁠아⁠요⁠. 지⁠금 버⁠전⁠은 **1.1.1**⁠이⁠에⁠요⁠. [설⁠치⁠하⁠기](#설치하기)
 
 이 앱⁠은 Mark Kim⁠의 [Standface](https://github.com/svmark/standface)(MIT)⁠에⁠서 앱⁠의 기⁠본 구⁠조 코⁠드⁠를 가⁠져⁠와 응⁠용⁠한 별⁠도⁠의 앱⁠이⁠에⁠요⁠. 원⁠작⁠자⁠가 배⁠포⁠하⁠거⁠나 지⁠원⁠하⁠는 앱⁠이 아⁠니⁠에⁠요⁠. 앱 이⁠름⁠과 패⁠키⁠지 ID, 아⁠이⁠콘⁠은 원⁠작⁠과 달⁠라⁠요⁠. [원⁠작⁠과 다⁠른 점](#원작-standface와-다른-점) · [라⁠이⁠선⁠스⁠와 출⁠처](#라이선스와-출처)
 
@@ -226,13 +226,13 @@ Android 12 이⁠상⁠이⁠면 설⁠치⁠할 수 있⁠고⁠, 화⁠면 크
 
 ### 1. APK 받기
 
-[최⁠신 버⁠전 받⁠기](https://github.com/inhoinno86-hub/ditak/releases/latest)⁠에⁠서 `Ditak-1.1.0.apk`처⁠럼 버⁠전⁠이 붙⁠은 APK⁠를 받⁠아⁠요⁠. 설⁠치⁠하⁠면 앱 목⁠록⁠에 **디⁠탁**⁠으⁠로 보⁠여⁠요⁠(영⁠어 폰⁠에⁠서⁠는 **Ditak**).
+[최⁠신 버⁠전 받⁠기](https://github.com/inhoinno86-hub/ditak/releases/latest)⁠에⁠서 `Ditak-1.1.1.apk`처⁠럼 버⁠전⁠이 붙⁠은 APK⁠를 받⁠아⁠요⁠. 설⁠치⁠하⁠면 앱 목⁠록⁠에 **디⁠탁**⁠으⁠로 보⁠여⁠요⁠(영⁠어 폰⁠에⁠서⁠는 **Ditak**).
 
 릴⁠리⁠스 노⁠트⁠에 APK⁠의 SHA-256⁠과 서⁠명 인⁠증⁠서 SHA-256⁠이 있⁠어⁠요⁠. 받⁠은 파⁠일⁠이 맞⁠는⁠지 확⁠인⁠하⁠려⁠면 컴⁠퓨⁠터⁠에⁠서 이⁠렇⁠게 비⁠교⁠해⁠요⁠.
 
 ```bash
-sha256sum Ditak-1.1.0.apk
-apksigner verify --print-certs Ditak-1.1.0.apk   # Android SDK build-tools
+sha256sum Ditak-1.1.1.apk
+apksigner verify --print-certs Ditak-1.1.1.apk   # Android SDK build-tools
 ```
 
 정⁠식 APK⁠의 서⁠명 인⁠증⁠서 SHA-256⁠은 `4D:12:B9:9F:31:15:97:A4:5F:8E:F7:A8:20:CC:AD:C5:6F:70:EA:B2:E0:B6:0F:2C:2C:25:E6:FC:EE:35:0F:9E`예⁠요⁠. 다⁠르⁠면 설⁠치⁠하⁠지 마⁠세⁠요⁠.

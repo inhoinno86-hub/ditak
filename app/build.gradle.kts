@@ -36,11 +36,11 @@ fun releaseSigning(): Map<String, String> {
 }
 
 // 디탁 버전. 규칙은 RELEASING.md.
-val ditakVersionName = "1.1.0"
-val ditakVersionCode = 2
+val ditakVersionName = "1.1.1"
+val ditakVersionCode = 3
 // Personal(debug) 빌드 번호. 오너 폰의 Personal 앱(v38까지 설치)을 덮어 설치할 수 있게 계속 올린다.
 // 표시 버전은 "<ditakVersionName>-personal.<번호>", 버전 코드도 같은 번호다.
-val personalBuild = 41
+val personalBuild = 43
 
 android {
     namespace = "com.marksnd.foldstandby"
@@ -143,6 +143,14 @@ dependencies {
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
     testImplementation(libs.roborazzi.junit.rule)
+
+    // 단위 테스트(Robolectric 등)와 lint 도구가 가져오는 guava를 보안 문제를 고친 버전으로 올린다.
+    // 앱(APK) 런타임에는 guava가 없고(listenablefuture 빈 껍데기만), 테스트·lint를 돌릴 때만 쓰인다.
+    // 보안: 공개 저장소 ditak Dependabot 알림 1 (GHSA-xxph-c9ww-hj94, 33.7.1 이하). 빌드 스크립트 쪽은 루트 build.gradle.kts.
+    constraints {
+        testImplementation("com.google.guava:guava:33.7.2-jre") { because("보안: GHSA-xxph-c9ww-hj94") }
+        add("androidLintTool", "com.google.guava:guava:33.7.2-jre") { because("보안: GHSA-xxph-c9ww-hj94") }
+    }
 }
 
 // Personal(debug) 빌드는 정식 버전 코드와 따로 personalBuild 번호를 쓴다.

@@ -104,7 +104,8 @@ class ChargingAutoReturnServiceTest {
     }
 
     @Test fun pausedActivityClosesBeforeItCanWakeTheDisplay() {
-        store.update { putBoolean(SettingsStore.CHARGING_PAUSED, true) }
+        battery(BatteryManager.BATTERY_PLUGGED_AC, BatteryManager.BATTERY_STATUS_CHARGING, 50)
+        assertTrue(ChargingPause.pause(context))
         val intent = Intent(context, StandbyActivity::class.java)
             .putExtra(ChargingAutoReturnService.EXTRA_AUTO_RETURN, true)
         Robolectric.buildActivity(StandbyActivity::class.java, intent).create().use { activity ->
@@ -115,7 +116,8 @@ class ChargingAutoReturnServiceTest {
 
     @Test fun pausedChargeMonitorsDisconnectWithoutAutoReturnPermissions() {
         service.permitted = false
-        store.update { putBoolean(SettingsStore.CHARGING_PAUSED, true) }
+        battery(BatteryManager.BATTERY_PLUGGED_AC, BatteryManager.BATTERY_STATUS_CHARGING, 50)
+        assertTrue(ChargingPause.pause(context))
         assertEquals(android.app.Service.START_STICKY, service.onStartCommand(Intent(), 0, 1))
         assertFalse(ChargingAutoReturnService.running)
         val notifications = context.getSystemService(NotificationManager::class.java)

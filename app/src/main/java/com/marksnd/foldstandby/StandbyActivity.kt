@@ -3,6 +3,7 @@ package com.marksnd.foldstandby
 import android.app.KeyguardManager
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.net.Uri
 import android.os.Bundle
 import android.view.Display
 import android.view.WindowManager
@@ -15,6 +16,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.core.content.IntentCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -49,6 +51,8 @@ class StandbyActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 아이콘을 직접 눌렀으면 이번 충전 동안 끄기를 풀고 연다. 끄기는 자동으로 다시 열리는 것만 막는다.
+        if (savedInstanceState == null) resumeIfOpenedByHand(intent)
         if (ChargingPause.isPaused(this)) {
             finish()
             return
@@ -128,6 +132,7 @@ class StandbyActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        resumeIfOpenedByHand(intent)
         if (ChargingPause.isPaused(this)) {
             setTurnScreenOn(false)
             finish()
@@ -136,6 +141,14 @@ class StandbyActivity : ComponentActivity() {
         setIntent(intent)
         setTurnScreenOn(isAutoReturn(intent))
         debugPosture()?.let { posture = it }
+    }
+
+    private fun resumeIfOpenedByHand(intent: Intent) {
+        // onNewIntent에서는 getIntent()가 아직 옛 인텐트라서, 새 인텐트의 EXTRA_REFERRER를 먼저 본다.
+        val referrerHost = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_REFERRER, Uri::class.java)?.host
+            ?: intent.getStringExtra(Intent.EXTRA_REFERRER_NAME)?.let { Uri.parse(it).host }
+            ?: referrer?.host
+        if (isOpenedByHand(intent, referrerHost) && SettingsStore(this).chargingPaused) ChargingPause.resume(this)
     }
 
     private fun pauseForCharge() {
@@ -203,6 +216,19 @@ class StandbyActivity : ComponentActivity() {
         const val EXTRA_FROM_DREAM = "fromDream"
         private const val EXTRA_DEBUG_POSTURE = "debugPosture"
         private const val COMPACT_DISPLAY_MAX_DP = 500
+
+        /** 루틴처럼 조건에 따라 앱을 대신 여는 앱. 아이콘과 같은 인텐트로 열지만 사람이 누른 것이 아니다. */
+        private val AUTOMATION_APPS = setOf("com.samsung.android.app.routines", "com.samsung.android.bixby.agent")
+
+        /**
+         * 홈 화면·앱 목록·최근 앱에서 사람이 직접 연 것인지. 화면 보호기에서 넘어온 것, 충전 중 자동 복귀,
+         * 루틴이 연 것은 아니다.
+         */
+        internal fun isOpenedByHand(intent: Intent, referrerHost: String?): Boolean =
+            intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER) &&
+                !intent.getBooleanExtra(EXTRA_FROM_DREAM, false) &&
+                !intent.getBooleanExtra(ChargingAutoReturnService.EXTRA_AUTO_RETURN, false) &&
+                referrerHost !in AUTOMATION_APPS
 
         /**
          * 충전이 끊긴 뒤 이만큼 다시 붙지 않으면 닫는다. 무선 충전기는 폰을 다시 올린 뒤

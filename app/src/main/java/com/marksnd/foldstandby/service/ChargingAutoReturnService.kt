@@ -185,7 +185,7 @@ open class ChargingAutoReturnService : Service() {
             .setContentIntent(settings).setOngoing(true).setOnlyAlertOnce(true)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
         if (paused) return notice.setContentTitle("디탁 · 이번 충전 동안 꺼짐")
-            .setContentText("전원을 분리하면 풀립니다. 누르면 설정을 엽니다.")
+            .setContentText("전원을 분리하거나 앱 아이콘으로 열면 풀립니다. 누르면 설정을 엽니다.")
             .setVisibility(NotificationCompat.VISIBILITY_SECRET).build()
         val stop = PendingIntent.getService(this, 1, Intent(this, ChargingAutoReturnService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         return notice

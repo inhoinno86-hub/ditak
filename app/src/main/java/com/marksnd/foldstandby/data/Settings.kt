@@ -91,6 +91,16 @@ class SettingsStore(context: Context) {
 
     val chargingPaused: Boolean get() = prefs.getBoolean(CHARGING_PAUSED, false)
 
+    /** The charge a pause was saved in. null for a pause saved before v42 or with a broken value. */
+    internal val chargingPauseSession: ChargingPauseSession?
+        get() {
+            val values = prefs.all
+            val boot = values[CHARGING_PAUSED_BOOT] as? Int ?: return null
+            val at = values[CHARGING_PAUSED_AT] as? Long ?: return null
+            val source = values[CHARGING_PAUSED_SOURCE] as? Int ?: return null
+            return ChargingPauseSession(boot, at, source)
+        }
+
     /** 설정 화면을 한 번이라도 열었는지. 처음 실행 때 설정을 자동으로 보여주는 데 쓴다. */
     val setupSeen: Boolean get() = prefs.getBoolean(SETUP_SEEN, false)
 
@@ -130,6 +140,9 @@ class SettingsStore(context: Context) {
         const val SCREEN_PROTECTION = "screenProtection"
         const val PROTECTION_REST_DELAY = "protectionRestDelayMinutes"
         const val CHARGING_PAUSED = "chargingPaused"
+        const val CHARGING_PAUSED_BOOT = "chargingPausedBoot"
+        const val CHARGING_PAUSED_AT = "chargingPausedAt"
+        const val CHARGING_PAUSED_SOURCE = "chargingPausedSource"
         const val REST_HINT_SEEN = "restHintSeen"
         const val SETUP_SEEN = "setupSeen"
     }
