@@ -95,18 +95,30 @@ internal const val REST_AFTER_MS = 10 * 60_000L
 /** 쉬는 화면의 창 밝기. 폰 밝기가 이보다 낮으면 폰 밝기를 따른다(어두운 방에서 더 밝아지지 않게). */
 private const val REST_BRIGHTNESS = 0.3f
 
-/** 화면을 옮기는 범위(±). 플립 커버처럼 작은 화면(짧은 변 360dp 미만)은 글자가 너무 작아지지 않게 반만. */
+/**
+ * 화면을 옮기는 범위(±). 플립 커버처럼 작은 화면(짧은 변 360dp 미만, 긴 변 [SMALL_LONG_SIDE] 미만)은 글자가 너무 작아지지 않게 반만.
+ * 폴드5 커버(344×882dp)처럼 좁기만 하고 긴 화면은 큰 숫자가 커서 보통 범위로 옮긴다.
+ */
 private val SHIFT_RANGE = 16.dp
 private val SHIFT_RANGE_SMALL = 8.dp
+private val SMALL_LONG_SIDE = 600.dp
 
-/** 폴드8 울트라 안쪽(짧은 변 802dp)처럼 아주 큰 화면은 큰 숫자 획도 커지므로 조금 더 옮긴다. 폴드8 안쪽(657dp)까지는 그대로. */
+/**
+ * 폴드8 울트라 안쪽(짧은 변 802dp)처럼 아주 큰 화면, 플립5 메인(1005×412dp)처럼 아주 긴 화면은
+ * 큰 숫자 획도 커지므로 조금 더 옮긴다. 폴드8 안쪽(657dp)·S26+(891dp)까지는 그대로.
+ */
 private val SHIFT_RANGE_LARGE = 20.dp
 private val LARGE_SHORT_SIDE = 760.dp
+private val LARGE_LONG_SIDE = 1000.dp
 
-internal fun shiftRange(shortSide: Dp) = when {
-    shortSide < 360.dp -> SHIFT_RANGE_SMALL
-    shortSide >= LARGE_SHORT_SIDE -> SHIFT_RANGE_LARGE
-    else -> SHIFT_RANGE
+internal fun shiftRange(width: Dp, height: Dp): Dp {
+    val short = minOf(width, height)
+    val long = maxOf(width, height)
+    return when {
+        short < 360.dp && long < SMALL_LONG_SIDE -> SHIFT_RANGE_SMALL
+        short >= LARGE_SHORT_SIDE || long >= LARGE_LONG_SIDE -> SHIFT_RANGE_LARGE
+        else -> SHIFT_RANGE
+    }
 }
 
 /** 알람 전 빛의 색. 해 뜨기 전 하늘 같은 호박색. */
@@ -382,7 +394,7 @@ fun StandbyScreen(
                 },
         ) {
             // A preset owns the entire canvas, including partially unfolded inner displays.
-            val range = shiftRange(minOf(maxWidth, maxHeight))
+            val range = shiftRange(maxWidth, maxHeight)
             val shift by sources.pixelShift(with(LocalDensity.current) { range.roundToPx() })
             StandbyContentFrame(cutout = WindowInsets.displayCutout.asPaddingValues(), range = range, shift = shift) {
                 StandbyPages(settings, openCount, agenda, nextAlarm, media,

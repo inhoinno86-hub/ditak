@@ -255,7 +255,7 @@ private fun ScaledPresetViewport(
                 LocalCameraViewport provides CameraViewport((widthDp*density.density).toInt(),(heightDp*density.density).toInt(),rotation,scale,origin)) {
                 StandbyContentFrame(PaddingValues.Absolute(left=(cutout.left/density.density).dp,top=(cutout.top/density.density).dp,
                     right=(cutout.right/density.density).dp,bottom=(cutout.bottom/density.density).dp),
-                    shiftRange(minOf(widthDp,heightDp).dp)) {content()}
+                    shiftRange(widthDp.dp,heightDp.dp)) {content()}
             }
         }
     }

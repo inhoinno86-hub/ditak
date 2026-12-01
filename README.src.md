@@ -15,7 +15,7 @@
 
 ### 1. 설치하기
 
-1. [**최신 버전 받기**](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 `Ditak-1.2.0.apk`처럼 버전이 붙은 APK를 폰으로 받아요.
+1. [**최신 버전 받기**](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 `Ditak-1.3.0.apk`처럼 버전이 붙은 APK를 폰으로 받아요.
 2. 받은 파일을 눌러 설치해요. 설치가 막히면 **이 출처 허용**을 켜고, 삼성 폰은 **자동 차단**을 잠시 꺼요.
 3. 앱 목록에서 **디탁**을 열어요. Android 12 이상에서 쓸 수 있어요.
 
@@ -62,7 +62,7 @@
 - 한 화면에 시계, 날짜, 날씨, 배터리, 재생 중인 음악을 보여줘요.
 - 좌우로 밀면 날씨와 음악을 크게 볼 수 있어요.
 - 광고나 계정 가입이 없어요. 한국어가 기본이고 English를 고를 수 있어요.
-- Android 12 이상에서 설치할 수 있어요. [GitHub Releases](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 APK를 받아요. 지금 버전은 **1.2.0**이에요. [설치하기](#설치하기)
+- Android 12 이상에서 설치할 수 있어요. [GitHub Releases](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 APK를 받아요. 지금 버전은 **1.3.0**이에요. [설치하기](#설치하기)
 
 이 앱은 Mark Kim의 [Standface](https://github.com/svmark/standface)(MIT)에서 앱의 기본 구조 코드를 가져와 응용한 별도의 앱이에요. 원작자가 배포하거나 지원하는 앱이 아니에요. 앱 이름과 패키지 ID, 아이콘은 원작과 달라요. [원작과 다른 점](#원작-standface와-다른-점) · [라이선스와 출처](#라이선스와-출처)
 
@@ -252,8 +252,11 @@ Android 12 이상이면 설치할 수 있고, 화면 크기와 방향을 보고 
 | 갤럭시 Z 폴드8 | 커버 701×444dp, 안쪽 870×657dp, 반쯤 접기 | 원작 Standface가 기준으로 만든 기기. 1.1.0의 반접기 한글 글자 시계는 실기기 미확인 |
 | 갤럭시 Z 폴드8 울트라 | 커버 896×384dp(21:9), 안쪽 890×802dp(거의 정사각형), 반쯤 접기 | 실기기 미확인 |
 | 갤럭시 Z 플립7 · 플립8 | 메인 896×384dp, 커버 337×373dp, 반쯤 접기 | 실기기 미확인 |
-| 갤럭시 S26 | 360×780dp | 실기기 미확인 |
-| 갤럭시 S26+ · S26 울트라 | 412×891dp | 실기기 미확인 |
+| 갤럭시 Z 폴드5 | 커버 344×882dp, 안쪽 690×829dp, 반쯤 접기 | 실기기 미확인 |
+| 갤럭시 Z 플립5 | 메인 412×1005dp(22:9), 커버 274×285dp, 반쯤 접기 | 실기기 미확인 |
+| 갤럭시 S26 · S25 · S24 | 360×780dp | 실기기 미확인 |
+| 갤럭시 S26+ · S26 울트라 · S25+ · S25 울트라 · S25 Edge · S24 울트라 | 412×891dp | 실기기 미확인 |
+| 갤럭시 S24+ · S24 FE · S25 FE | 384×832dp | 실기기 미확인 |
 | 갤럭시 S21 | 360×800dp | 실기기 미확인 |
 | 갤럭시 S21+ · S21 울트라 | 384×854dp | 실기기 미확인 |
 
@@ -265,6 +268,7 @@ Android 12 이상이면 설치할 수 있고, 화면 크기와 방향을 보고 
 
 - 반쯤 접어 세우면 한글 글자 시계는 글자판을 접힘선 위에, 문장을 아래에 보여줘요(플립, 폴드 안쪽 화면).
 - 폴드 안쪽 화면을 반쯤 접으면 I · J 디자인의 큰 숫자는 접힘선에 걸쳐요.
+- 플립5 커버 화면 왼쪽 아래의 카메라 자리는 시스템이 알려 주는 만큼만 비워요. 음악 버튼이 카메라에 조금 가릴 수 있어요(실기기 미확인).
 - S21 계열은 Android 12 이상으로 업데이트한 뒤 설치할 수 있어요.
 
 ## 설치하기
@@ -273,13 +277,13 @@ Android 12 이상이면 설치할 수 있고, 화면 크기와 방향을 보고 
 
 ### 1. APK 받기
 
-[최신 버전 받기](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 `Ditak-1.2.0.apk`처럼 버전이 붙은 APK를 받아요. 설치하면 앱 목록에 **디탁**으로 보여요(영어 폰에서는 **Ditak**).
+[최신 버전 받기](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 `Ditak-1.3.0.apk`처럼 버전이 붙은 APK를 받아요. 설치하면 앱 목록에 **디탁**으로 보여요(영어 폰에서는 **Ditak**).
 
 릴리스 노트에 APK의 SHA-256과 서명 인증서 SHA-256이 있어요. 받은 파일이 맞는지 확인하려면 컴퓨터에서 이렇게 비교해요.
 
 ```bash
-sha256sum Ditak-1.2.0.apk
-apksigner verify --print-certs Ditak-1.2.0.apk   # Android SDK build-tools
+sha256sum Ditak-1.3.0.apk
+apksigner verify --print-certs Ditak-1.3.0.apk   # Android SDK build-tools
 ```
 
 정식 APK의 서명 인증서 SHA-256은 `4D:12:B9:9F:31:15:97:A4:5F:8E:F7:A8:20:CC:AD:C5:6F:70:EA:B2:E0:B6:0F:2C:2C:25:E6:FC:EE:35:0F:9E`예요. 다르면 설치하지 마세요.

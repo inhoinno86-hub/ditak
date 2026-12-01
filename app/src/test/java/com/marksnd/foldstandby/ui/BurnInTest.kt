@@ -41,8 +41,7 @@ class BurnInTest {
         if (bright == 0) return 0.0
 
         val pxPerDp = pxPerDp(file.name)
-        val shortSideDp = minOf(w, h) / pxPerDp
-        val rangePx = (shiftRange(shortSideDp.dp).value * pxPerDp).roundToInt()
+        val rangePx = (shiftRange((w / pxPerDp).dp, (h / pxPerDp).dp).value * pxPerDp).roundToInt()
         val offsets = (0 until 24 * 60 step 10).map { pixelShiftAt(it.toLong(), rangePx) }.distinct()
 
         val sum = LongArray(w * h)
@@ -61,8 +60,15 @@ class BurnInTest {
     }
 
     private companion object {
-        /** 화면 스냅숏 밀도. 대부분 450dpi, S26+·울트라(s26plus_)는 실제 QHD+ 해상도대로 560dpi로 찍는다. */
-        fun pxPerDp(name: String) = (if (name.startsWith("s26plus_")) 560f else 450f) / 160f
+        /**
+         * 화면 스냅숏 밀도. 대부분 450dpi, S26+·울트라(s26plus_)는 실제 QHD+ 해상도대로 560dpi,
+         * 폴드5·플립5(fold5_·flip5_)는 기본 420dpi로 찍는다.
+         */
+        fun pxPerDp(name: String) = when {
+            name.startsWith("s26plus_") -> 560f
+            name.startsWith("fold5_") || name.startsWith("flip5_") -> 420f
+            else -> 450f
+        } / 160f
 
         const val RESTED_LIMIT = 0.05
         /** 플레이 닷 모노의 현재 측정 최댓값(20.2%)에 작은 여유. 더 나빠지면 실패한다. */
