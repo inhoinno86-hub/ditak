@@ -55,7 +55,6 @@ class PresetDesignTest {
     @Test fun legacyImplicitDesignAndOtherPreferencesSurviveUpgrade() {
         prefs.edit().putBoolean(SettingsStore.SETUP_SEEN, true)
             .putInt(SettingsStore.SCREEN_PROTECTION, ScreenProtection.Rest.ordinal)
-            .putBoolean(SettingsStore.CHARGING_AUTO_RETURN, true)
             .putString(SettingsStore.INNER_DESIGN, "play-dot-mono")
             .commit()
 
@@ -63,7 +62,6 @@ class PresetDesignTest {
         assertEquals(PresetDesign.Default, settings.coverDesign)
         assertEquals(PresetDesign.PlayDotMono, settings.innerDesign)
         assertEquals(ScreenProtection.Rest, settings.screenProtection)
-        assertTrue(settings.chargingAutoReturn)
     }
 
     @Test fun unknownDesignFallsBackWithoutDestroyingLegacyLayoutsOrOtherPreferences(){

@@ -11,14 +11,62 @@
 > [!CAUTION]
 > 화면을 몇 시간씩 켜 두는 앱이라 **번인(화면에 남는 자국)이 생길 수 있어요.** 사용하기 전에 [번인 주의](#번인-주의)를 꼭 읽어 주세요.
 
+## 빠른 시작
+
+### 1. 설치하기
+
+1. [**최신 버전 받기**](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 `Ditak-1.2.0.apk`처럼 버전이 붙은 APK를 폰으로 받아요.
+2. 받은 파일을 눌러 설치해요. 설치가 막히면 **이 출처 허용**을 켜고, 삼성 폰은 **자동 차단**을 잠시 꺼요.
+3. 앱 목록에서 **디탁**을 열어요. Android 12 이상에서 쓸 수 있어요.
+
+받은 파일이 맞는지 확인하는 방법은 [설치하기](#설치하기)에 있어요.
+
+### 2. 처음 실행
+
+1. 처음 열면 설정 맨 위 **충전하면 자동으로 열기**가 **알림**과 **다른 앱 위에 표시**를 차례로 물어봐요. 둘 다 허용해요.
+2. **준비됨: 충전하면 자동으로 열려요**가 보이면 끝이에요. 화면 보호기나 삼성 루틴은 설정하지 않아도 돼요.
+3. 이제 충전기를 꽂으면 디탁이 저절로 열려요. 날씨와 음악을 보려면 **위치**와 **알림 접근**도 허용해요. [처음 설정](#처음-설정)
+
+### 3. 사용 설명서
+
+그림 15장으로 설치부터 침대 옆 시계까지 설명해요. [그림 설명서 크게 보기](docs/manual/README.md) · [영상으로 보기 (전체 3분 36초, MP4)](https://github.com/inhoinno86-hub/ditak/releases/download/v1.2.0/ditak-manual-00-full.mp4)
+
+<details>
+<summary>그림 설명서 목차 펼치기 (15장)</summary>
+<br>
+<table>
+<tr>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-01-install.png"><img src="docs/manual/ditak-manual-01-install.png" width="140" alt="01 설치하기"></a><br>01 설치하기</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-02-first-run-auto-open.png"><img src="docs/manual/ditak-manual-02-first-run-auto-open.png" width="140" alt="02 처음 실행"></a><br>02 처음 실행</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-03-other-permissions.png"><img src="docs/manual/ditak-manual-03-other-permissions.png" width="140" alt="03 그 밖의 권한"></a><br>03 그 밖의 권한</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-04-clock-screen.png"><img src="docs/manual/ditak-manual-04-clock-screen.png" width="140" alt="04 시계 화면"></a><br>04 시계 화면</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-05-swipe-weather-music.png"><img src="docs/manual/ditak-manual-05-swipe-weather-music.png" width="140" alt="05 날씨·음악"></a><br>05 날씨·음악</td>
+</tr>
+<tr>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-06-choose-design.png"><img src="docs/manual/ditak-manual-06-choose-design.png" width="140" alt="06 디자인 고르기"></a><br>06 디자인 고르기</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-07-hangul-word-clock.png"><img src="docs/manual/ditak-manual-07-hangul-word-clock.png" width="140" alt="07 한글 글자 시계"></a><br>07 한글 글자 시계</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-08-rest-screen.png"><img src="docs/manual/ditak-manual-08-rest-screen.png" width="140" alt="08 쉬는 화면"></a><br>08 쉬는 화면</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-09-turn-off-this-charge.png"><img src="docs/manual/ditak-manual-09-turn-off-this-charge.png" width="140" alt="09 이번 충전 동안 끄기"></a><br>09 이번 충전 동안 끄기</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-10-notifications.png"><img src="docs/manual/ditak-manual-10-notifications.png" width="140" alt="10 알림"></a><br>10 알림</td>
+</tr>
+<tr>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-11-edge-swipe.png"><img src="docs/manual/ditak-manual-11-edge-swipe.png" width="140" alt="11 밝기·음량"></a><br>11 밝기·음량</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-12-bedside-clock.png"><img src="docs/manual/ditak-manual-12-bedside-clock.png" width="140" alt="12 침대 옆 시계"></a><br>12 침대 옆 시계</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-13-flip-cover-screen.png"><img src="docs/manual/ditak-manual-13-flip-cover-screen.png" width="140" alt="13 플립 커버 화면"></a><br>13 플립 커버 화면</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-14-other-settings.png"><img src="docs/manual/ditak-manual-14-other-settings.png" width="140" alt="14 그 밖의 설정"></a><br>14 그 밖의 설정</td>
+<td align="center" valign="top"><a href="docs/manual/ditak-manual-15-faq.png"><img src="docs/manual/ditak-manual-15-faq.png" width="140" alt="15 자주 묻는 질문"></a><br>15 자주 묻는 질문</td>
+</tr>
+</table>
+</details>
+
 - 한 화면에 시계, 날짜, 날씨, 배터리, 재생 중인 음악을 보여줘요.
 - 좌우로 밀면 날씨와 음악을 크게 볼 수 있어요.
 - 광고나 계정 가입이 없어요. 한국어가 기본이고 English를 고를 수 있어요.
-- Android 12 이상에서 설치할 수 있어요. [GitHub Releases](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 APK를 받아요. 지금 버전은 **1.1.1**이에요. [설치하기](#설치하기)
+- Android 12 이상에서 설치할 수 있어요. [GitHub Releases](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 APK를 받아요. 지금 버전은 **1.2.0**이에요. [설치하기](#설치하기)
 
 이 앱은 Mark Kim의 [Standface](https://github.com/svmark/standface)(MIT)에서 앱의 기본 구조 코드를 가져와 응용한 별도의 앱이에요. 원작자가 배포하거나 지원하는 앱이 아니에요. 앱 이름과 패키지 ID, 아이콘은 원작과 달라요. [원작과 다른 점](#원작-standface와-다른-점) · [라이선스와 출처](#라이선스와-출처)
 
-[디자인](#디자인) · [주요 기능](#주요-기능) · [원작과 다른 점](#원작-standface와-다른-점) · [지원 기기](#지원-기기) · [설치하기](#설치하기) · [처음 설정](#처음-설정) · [번인 주의](#번인-주의)
+[빠른 시작](#빠른-시작) · [디자인](#디자인) · [주요 기능](#주요-기능) · [원작과 다른 점](#원작-standface와-다른-점) · [지원 기기](#지원-기기) · [설치하기](#설치하기) · [처음 설정](#처음-설정) · [번인 주의](#번인-주의)
 
 ## 디자인
 
@@ -104,7 +152,7 @@ I와 같은 숫자에 날씨를 입혔어요. 날씨에 따라 숫자 색이 바
 
 ### 이번 충전 동안 끄기 — 폰의 AOD를 쓰고 싶을 때
 
-충전 중에는 시계 화면 아래에 **이번 충전 동안 끄기** 버튼이 있어요. 누르면 디탁이 닫히고, **충전기를 다시 연결할 때까지** 화면 보호기·삼성 루틴·자동 복귀가 앱을 열지 않아요. 그동안 화면을 끄면 폰에 설정해 둔 Always On Display를 그대로 쓸 수 있어요.
+충전 중에는 시계 화면 아래에 **이번 충전 동안 끄기** 버튼이 있어요. 누르면 디탁이 닫히고, **충전기를 다시 연결할 때까지** 디탁이 저절로 열리지 않아요. 그동안 화면을 끄면 폰에 설정해 둔 Always On Display를 그대로 쓸 수 있어요.
 
 ![시계 화면 오른쪽 아래의 이번 충전 동안 끄기 버튼](docs/readme/charging-off-button.png)
 
@@ -190,7 +238,7 @@ I와 같은 숫자에 날씨를 입혔어요. 날씨에 따라 숫자 색이 바
 | 쉬는 화면 | 10분 뒤 어둡게, 큰 숫자 외곽선, 1분 픽셀 이동 | 같은 방식 + **충전 중 화면 보호**(1–60분, 15분 자동 꺼짐), 한글 시계 전용 이동형 쉬는 화면 |
 | 이번 충전 동안 끄기 | 없음 | **있음** |
 | 가장자리 스와이프 밝기·음량 | 없음 | **있음** |
-| 충전 중 자동 복귀 | 없음 | **있음**(실험 기능) |
+| 충전하면 자동으로 열기 | 없음(화면 보호기·루틴 설정 필요) | **있음**(기본, 알림·다른 앱 위에 표시 권한 필요) |
 | 폰 사용 중에는 루틴으로 열지 않기 | 있음 | 없음 |
 | 야간 모드 · 알람 전 빛 · 잠자는 시간 | 있음 | 있음 |
 | 설치 | APK 내려받기 | APK 내려받기(GitHub Releases) |
@@ -225,13 +273,13 @@ Android 12 이상이면 설치할 수 있고, 화면 크기와 방향을 보고 
 
 ### 1. APK 받기
 
-[최신 버전 받기](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 `Ditak-1.1.1.apk`처럼 버전이 붙은 APK를 받아요. 설치하면 앱 목록에 **디탁**으로 보여요(영어 폰에서는 **Ditak**).
+[최신 버전 받기](https://github.com/inhoinno86-hub/ditak/releases/latest)에서 `Ditak-1.2.0.apk`처럼 버전이 붙은 APK를 받아요. 설치하면 앱 목록에 **디탁**으로 보여요(영어 폰에서는 **Ditak**).
 
 릴리스 노트에 APK의 SHA-256과 서명 인증서 SHA-256이 있어요. 받은 파일이 맞는지 확인하려면 컴퓨터에서 이렇게 비교해요.
 
 ```bash
-sha256sum Ditak-1.1.1.apk
-apksigner verify --print-certs Ditak-1.1.1.apk   # Android SDK build-tools
+sha256sum Ditak-1.2.0.apk
+apksigner verify --print-certs Ditak-1.2.0.apk   # Android SDK build-tools
 ```
 
 정식 APK의 서명 인증서 SHA-256은 `4D:12:B9:9F:31:15:97:A4:5F:8E:F7:A8:20:CC:AD:C5:6F:70:EA:B2:E0:B6:0F:2C:2C:25:E6:FC:EE:35:0F:9E`예요. 다르면 설치하지 마세요.
@@ -249,7 +297,7 @@ APK를 폰으로 옮겨 누르거나 `adb install`로 설치해요. 폰에서 �
 | 정식 (GitHub Releases) | 디탁 | `io.github.inhoinno86hub.ditak` |
 | debug (직접 빌드) | 디탁 Personal | `io.github.inhoinno86hub.ditak.personal` |
 
-원작 Standface와는 다른 앱이라 서로 덮어쓰지 않아요. 정식 앱과 debug 빌드도 패키지 ID가 달라 따로 설치돼요. **예전 이름의 빌드(`com.marksnd.foldstandby.personal`, Standface Personal)에서 옮겨 올 때도 업데이트가 아니라 새 앱으로 설치돼요.** 설정과 권한은 옮겨지지 않으니 [처음 설정](#처음-설정)을 다시 하고, 화면 보호기·삼성 루틴이 새 앱을 가리키게 바꿔 주세요. 두 앱이 함께 있으면 충전할 때 서로 겹칠 수 있으니 쓰지 않는 앱은 지우는 것이 좋아요.
+원작 Standface와는 다른 앱이라 서로 덮어쓰지 않아요. 정식 앱과 debug 빌드도 패키지 ID가 달라 따로 설치돼요. **예전 이름의 빌드(`com.marksnd.foldstandby.personal`, Standface Personal)에서 옮겨 올 때도 업데이트가 아니라 새 앱으로 설치돼요.** 설정과 권한은 옮겨지지 않으니 [처음 설정](#처음-설정)을 다시 해 주세요. 예전 앱에 화면 보호기나 삼성 루틴을 설정해 두었다면 꺼도 돼요. 디탁은 그런 설정 없이 충전하면 자동으로 열려요. 두 앱이 함께 있으면 충전할 때 서로 겹칠 수 있으니 쓰지 않는 앱은 지우는 것이 좋아요.
 
 ### 3. 직접 빌드하기 (선택)
 
@@ -273,18 +321,21 @@ cd ditak
 |---|---|---|
 | 대략적 위치 | 지금 있는 곳의 날씨, 한글 글자 시계의 일출·일몰 | 서울 날씨를 보여주고 고정 시각을 써요 |
 | 알림 접근 | 재생 중 음악, 새 알림 표시, 알람이 울리는 동안 빛 유지 | 음악·알림이 보이지 않아요 |
+| 알림 | 충전하면 자동으로 열기의 감시 알림 | 충전할 때 자동으로 열리지 않아요 |
+| 다른 앱 위에 표시 | 충전하면 자동으로 열기(화면이 꺼졌을 때 시계 열기) | 충전할 때 자동으로 열리지 않아요 |
 
 설정의 권한 목록에는 **캘린더**도 있지만, 지금 디자인은 일정을 화면에 보여주지 않아요. 허용하지 않아도 돼요.
 
 **알림 접근**이 회색으로 막혀 켜지지 않으면, 폰 설정 › 애플리케이션 › 디탁 › 오른쪽 위 **⋮** › **제한된 설정 허용**을 누른 뒤 다시 켜요.
 
-### 2. 충전할 때 열기
+### 2. 충전하면 자동으로 열기
 
-원하는 방법을 골라요.
+따로 켤 것은 없어요. 처음 열면 설정 맨 위 **충전하면 자동으로 열기**에서 **알림**과 **다른 앱 위에 표시**를 차례로 허용해 달라고 해요. 둘 다 허용하면, 충전 중 화면이 꺼지거나 잠긴 화면에서 충전기를 꽂을 때 약 1.5초 뒤 디탁이 열려요. 잠금은 그대로예요.
 
-- **화면 보호기**: 폰 설정의 화면 보호기에서 디탁을 고르고, 시작 조건을 **충전 중**으로 해요. 삼성 폰은 Always On Display가 먼저 나올 수 있어요.
-- **삼성 루틴**: 설정 › 모드 및 루틴에서 조건을 **충전 중**, 동작을 **앱 열기 › 디탁**으로 만들어요.
-- **충전 중 자동 복귀**(실험 기능, 기본 꺼짐): 다른 앱 위에 표시와 알림 권한을 허용하고 설정에서 켜요. 충전 중에 화면을 끄면 약 1.5초 뒤 시계를 다시 띄워 달라고 요청해요. 폰의 백그라운드 정책에 따라 막힐 수 있어요.
+- 권한이 없으면 자동으로 열리지 않아요. 같은 곳에서 상태를 보고 다시 허용할 수 있어요.
+- 재부팅하거나 앱을 업데이트해도 다시 켜져요. 강제 종료한 뒤에는 디탁을 한 번 열어 주세요.
+- 폰의 백그라운드 정책에 따라 막힐 수 있어요. 앱 정보 › 배터리를 **제한 없음**으로 두고, 삼성 폰은 절전·초절전 앱 목록에서도 빼 주세요.
+- 이번 충전만 열지 않으려면 시계 화면이나 알림의 **이번 충전 동안 끄기**를 눌러요.
 
 ## 사용법
 

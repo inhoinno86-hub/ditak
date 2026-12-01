@@ -28,9 +28,10 @@ import java.time.Duration
 class ChargingAutoReturnServiceTest {
     class Harness : ChargingAutoReturnService() {
         var powered: Boolean? = true
-        var screenOn = true; var permitted = true
+        var screenOn = true; var permitted = true; var lockScreen = false
         override fun permissionsReady() = permitted
         override fun interactive() = screenOn
+        override fun locked() = lockScreen
         override fun plugged() = powered ?: super.plugged()
     }
     private lateinit var context: Context
@@ -46,7 +47,6 @@ class ChargingAutoReturnServiceTest {
     @After fun cleanup() { controller.destroy(); idle(1) }
     private fun idle(ms:Long=ChargingAutoReturnService.RETURN_DELAY_MS) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
     private fun start() {
-        store.update { putBoolean(SettingsStore.CHARGING_AUTO_RETURN,true) }
         assertEquals(android.app.Service.START_STICKY,service.onStartCommand(Intent(),0,1))
     }
     private fun send(action:String) { context.sendBroadcast(Intent(action)); idle(0) }
@@ -59,12 +59,38 @@ class ChargingAutoReturnServiceTest {
             .putExtra(BatteryManager.EXTRA_LEVEL, level))
         idle(0)
     }
-    @Test fun defaultOffAndMissingPermissionsDoNotStartMonitor() {
-        assertFalse(store.read().chargingAutoReturn)
-        assertEquals(android.app.Service.START_NOT_STICKY,service.onStartCommand(Intent(),0,1))
-        store.update { putBoolean(SettingsStore.CHARGING_AUTO_RETURN,true) };service.permitted=false
+    @Test fun onWithoutAnySettingButMissingPermissionsDoNotStartMonitor() {
+        assertEquals(android.app.Service.START_STICKY,service.onStartCommand(Intent(),0,1))
+        assertTrue(ChargingAutoReturnService.running)
+        controller.destroy();idle(1)
+        controller=Robolectric.buildService(Harness::class.java).create();service=controller.get()
+        service.permitted=false
         assertEquals(android.app.Service.START_NOT_STICKY,service.onStartCommand(Intent(),0,2))
         assertFalse(ChargingAutoReturnService.running);assertNull(next())
+    }
+    @Test fun savedOffFromTheOldSwitchIsIgnoredAfterUpdate() {
+        store.update { putBoolean(SettingsStore.CHARGING_AUTO_RETURN,false) }
+        start();screenOff();idle()
+        assertNotNull(next())
+    }
+    @Test fun pluggingInOnTheLockScreenOpensTheClockEvenIfTheScreenTurnsOn() {
+        start()
+        service.lockScreen=true
+        send(Intent.ACTION_POWER_CONNECTED)
+        send(Intent.ACTION_SCREEN_ON)
+        idle()
+        val intent=next()!!
+        assertTrue(intent.getBooleanExtra(ChargingAutoReturnService.EXTRA_AUTO_RETURN,false))
+        assertNull(next())
+    }
+    @Test fun unlockingBeforeTheDelayCancelsAPlugInReturn() {
+        start()
+        service.lockScreen=true
+        send(Intent.ACTION_POWER_CONNECTED)
+        service.lockScreen=false
+        send(Intent.ACTION_USER_PRESENT)
+        idle()
+        assertNull(next())
     }
     @Test fun poweredScreenOffRequestsSingleLockedClockAfterDelayWithBoundedWakeLock() {
         start();screenOff()
@@ -100,7 +126,6 @@ class ChargingAutoReturnServiceTest {
         send(Intent.ACTION_POWER_CONNECTED)
         idle()
         assertNotNull(next())
-        assertTrue(store.read().chargingAutoReturn)
     }
 
     @Test fun pausedActivityClosesBeforeItCanWakeTheDisplay() {
@@ -140,15 +165,16 @@ class ChargingAutoReturnServiceTest {
         service.permitted=true;service.screenOn=true;send(Intent.ACTION_SCREEN_ON)
         screenOff();service.powered=false;idle();assertNull(next())
     }
-    @Test fun notificationStopDisablesPersistedSettingAndCancelsReturn() {
+    @Test fun notificationPausePausesThisChargeAndCancelsReturn() {
+        battery(BatteryManager.BATTERY_PLUGGED_AC, BatteryManager.BATTERY_STATUS_CHARGING, 50)
         start();screenOff()
-        service.onStartCommand(Intent().setAction(ChargingAutoReturnService.ACTION_STOP),0,2)
-        idle();assertNull(next());assertFalse(SettingsStore(context).read().chargingAutoReturn)
-        assertFalse(ChargingAutoReturnService.running)
-    }
-    @Test fun settingsOffCancelsWithoutReopeningClock() {
-        start();screenOff();store.update { putBoolean(SettingsStore.CHARGING_AUTO_RETURN,false) };idle()
-        assertNull(next());assertFalse(ChargingAutoReturnService.running)
+        service.onStartCommand(Intent().setAction(ChargingAutoReturnService.ACTION_PAUSE),0,2)
+        idle();assertNull(next())
+        assertTrue(ChargingPause.isPaused(context))
+        screenOff();idle();assertNull(next())
+        val notice=shadowOf(context.getSystemService(NotificationManager::class.java)).getNotification(ChargingAutoReturnService.NOTIFICATION_ID)
+        assertEquals("디탁 · 이번 충전 동안 꺼짐", notice.extras.getCharSequence("android.title"))
+        ChargingPause.resume(context)
     }
     @Test fun duplicateBroadcastsCoalesceAndNextScreenOffStillWorks() {
         start();screenOff();send(Intent.ACTION_SCREEN_OFF);idle();assertNotNull(next());assertNull(next())
@@ -209,7 +235,7 @@ class ChargingAutoReturnServiceTest {
     @Test fun foregroundNotificationContainsVisibleStopAndSettingsActions() {
         start();val notification=shadowOf(context.getSystemService(NotificationManager::class.java)).getNotification(ChargingAutoReturnService.NOTIFICATION_ID)
         assertNotNull(notification);assertNotNull(notification.contentIntent)
-        assertEquals("자동 복귀 끄기",notification.actions.single().title.toString())
+        assertEquals("이번 충전 동안 끄기",notification.actions.single().title.toString())
         assertFalse(service.getSystemService(NotificationManager::class.java).getNotificationChannel(notification.channelId).canShowBadge())
     }
     @Test fun fullBatteryRemainsEligibleWhileCableConnected() {

@@ -43,8 +43,6 @@ data class Settings(
     val fahrenheit: Boolean = false,
     /** 달력과 시계가 나오는 화면 오른쪽 위에 배터리 잔량을 작게 보여줄지. */
     val showBattery: Boolean = true,
-    /** Explicit user opt-in. Reopen the locked clock after screen-off while plugged in. */
-    val chargingAutoReturn: Boolean = false,
     val screenProtection: ScreenProtection = ScreenProtection.AutoOff,
     val protectionRestDelayMinutes: Int = REST_DELAY_DEFAULT_MINUTES,
     val chargingPaused: Boolean = false,
@@ -71,7 +69,6 @@ class SettingsStore(context: Context) {
         quietEndMin = prefs.getInt(QUIET_END, QUIET_DEFAULT_END).coerceIn(0, 1439),
         fahrenheit = prefs.getBoolean(FAHRENHEIT, false),
         showBattery = prefs.getBoolean(SHOW_BATTERY, true),
-        chargingAutoReturn = prefs.getBoolean(CHARGING_AUTO_RETURN, false),
         screenProtection = ScreenProtection.entries.getOrElse(prefs.getInt(SCREEN_PROTECTION, 0)) { ScreenProtection.AutoOff },
         protectionRestDelayMinutes = restDelayMinutes(),
         chargingPaused = chargingPaused,
@@ -100,6 +97,9 @@ class SettingsStore(context: Context) {
             val source = values[CHARGING_PAUSED_SOURCE] as? Int ?: return null
             return ChargingPauseSession(boot, at, source)
         }
+
+    /** 충전하면 자동으로 열기에 필요한 권한을 처음 한 번 물어봤는지. */
+    val autoOpenPrompted: Boolean get() = prefs.getBoolean(AUTO_OPEN_PROMPTED, false)
 
     /** 설정 화면을 한 번이라도 열었는지. 처음 실행 때 설정을 자동으로 보여주는 데 쓴다. */
     val setupSeen: Boolean get() = prefs.getBoolean(SETUP_SEEN, false)
@@ -136,7 +136,12 @@ class SettingsStore(context: Context) {
         const val QUIET_END = "quietEnd"
         const val FAHRENHEIT = "fahrenheit"
         const val SHOW_BATTERY = "showBattery"
+        /**
+         * The on/off switch of charging auto-return up to 1.1.1. After 1.1.1 opening on charge is always on and a
+         * saved `false` from the old switch is ignored, so users who never turned it on get it after updating.
+         */
         const val CHARGING_AUTO_RETURN = "chargingAutoReturn"
+        const val AUTO_OPEN_PROMPTED = "autoOpenPrompted"
         const val SCREEN_PROTECTION = "screenProtection"
         const val PROTECTION_REST_DELAY = "protectionRestDelayMinutes"
         const val CHARGING_PAUSED = "chargingPaused"

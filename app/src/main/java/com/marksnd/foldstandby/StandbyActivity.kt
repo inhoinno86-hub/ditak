@@ -193,7 +193,7 @@ class StandbyActivity : ComponentActivity() {
 
     private fun isAutoReturn(intent: Intent): Boolean =
         intent.getBooleanExtra(ChargingAutoReturnService.EXTRA_AUTO_RETURN, false) &&
-            SettingsStore(this).read().chargingAutoReturn && ChargingAutoReturnService.ready(this) &&
+            ChargingAutoReturnService.ready(this) &&
             ChargingAutoReturnService.externallyPowered(this)
 
     private fun hideSystemBars() {

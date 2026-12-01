@@ -36,11 +36,11 @@ fun releaseSigning(): Map<String, String> {
 }
 
 // 디탁 버전. 규칙은 RELEASING.md.
-val ditakVersionName = "1.1.1"
-val ditakVersionCode = 3
+val ditakVersionName = "1.2.0"
+val ditakVersionCode = 4
 // Personal(debug) 빌드 번호. 오너 폰의 Personal 앱(v38까지 설치)을 덮어 설치할 수 있게 계속 올린다.
 // 표시 버전은 "<ditakVersionName>-personal.<번호>", 버전 코드도 같은 번호다.
-val personalBuild = 43
+val personalBuild = 44
 
 android {
     namespace = "com.marksnd.foldstandby"

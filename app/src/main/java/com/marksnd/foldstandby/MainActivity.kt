@@ -53,7 +53,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.marksnd.foldstandby.ui.ChargingAutoReturnSettings
+import com.marksnd.foldstandby.ui.AutoOpenSettings
 import com.marksnd.foldstandby.service.ChargingAutoReturnService
 import com.marksnd.foldstandby.ui.PresetDesignSettings
 import com.marksnd.foldstandby.ui.RestDelaySetting
@@ -137,7 +137,7 @@ private fun SetupScreen() {
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text(if (settings.chargingPaused) "이번 충전에서 다시 켜기" else "디탁으로 돌아가기") }
 
-                ChargingAutoReturnSettings()
+                AutoOpenSettings()
 
                 SectionTitle("화면 보호")
                 ChoiceRow("충전 중 자동 화면 보호", listOf("자동 꺼짐", "쉬는 화면 유지", "끄기"), settings.screenProtection.ordinal) {
